@@ -1,0 +1,191 @@
+/* ============================================================
+   HANDBOOK INSALUBRIDADE & PERICULOSIDADE — Segura Educa
+   Identidade do Manual de Sobrevivência: creme, verde, amarelo.
+   ============================================================ */
+
+:root {
+  --creme: #f4f2ec;
+  --papel: #faf9f5;
+  --tinta: #1b1d1b;
+  --tinta-suave: #43463f;
+  --cinza: #75786f;
+  --linha: #e3e0d5;
+  --verde: #1e7a52;
+  --verde-escuro: #14453d;
+  --verde-claro: #e4efe8;
+  --amarelo: #e7a614;
+  --amarelo-claro: #fdf3dd;
+  --vermelho: #bf3a2b;
+  --vermelho-claro: #f9e9e6;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--creme); color: var(--tinta);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; }
+
+.display { font-family: 'Anton', sans-serif; text-transform: uppercase; font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--verde); margin-bottom: 6px; }
+
+.app { display: flex; min-height: 100vh; }
+
+/* ---------- sidebar ---------- */
+.side {
+  width: 264px; background: var(--verde-escuro); color: #e9efe9;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0;
+  display: flex; flex-direction: column;
+}
+.side-head { padding: 20px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.side-head .brand { font-size: 11px; letter-spacing: 0.2em; color: #9dbcae; text-transform: uppercase; }
+.side-head h1 { font-size: 21px; color: #fff; margin: 6px 0 0; }
+.side-head h1 span { color: var(--amarelo); }
+.side-nav { padding: 12px 10px 24px; display: grid; gap: 3px; }
+.side-nav button {
+  background: none; border: none; color: #cfe0d4; text-align: left;
+  padding: 9px 10px; border-radius: 7px; font-size: 13.5px; font-weight: 500;
+  display: flex; gap: 9px; align-items: baseline; width: 100%;
+}
+.side-nav button:hover { background: rgba(255,255,255,0.07); }
+.side-nav button.on { background: var(--verde); color: #fff; font-weight: 700; }
+.side-nav .num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--amarelo); flex-shrink: 0; }
+.side-foot { margin-top: auto; padding: 14px 18px; font-size: 11.5px; color: #9dbcae; border-top: 1px solid rgba(255,255,255,0.12); }
+
+/* ---------- topo mobile ---------- */
+.mob-top { display: none; }
+
+/* ---------- conteúdo ---------- */
+.main { flex: 1; min-width: 0; }
+.page { max-width: 780px; margin: 0 auto; padding: 36px 26px 80px; }
+
+.mod-hero { padding: 8px 0 6px; margin-bottom: 8px; }
+.mod-hero .big-num { font-family: 'Anton', sans-serif; font-size: 92px; color: var(--verde); line-height: 0.9; }
+.mod-hero h2 { font-size: clamp(30px, 5vw, 42px); margin: 6px 0 10px; }
+.mod-hero .lede { color: var(--tinta-suave); font-size: 16.5px; max-width: 60ch; margin: 0; }
+.mod-hero .rule { width: 240px; height: 3px; background: var(--tinta); margin: 18px 0 4px; }
+
+.sec { margin-top: 40px; }
+.sec h3 { font-size: clamp(22px, 3.6vw, 30px); margin: 2px 0 10px; }
+.sec p { margin: 0 0 12px; }
+.sec p.lead { font-size: 16.5px; color: var(--tinta-suave); }
+
+/* ---------- caixas ---------- */
+.box { border-radius: 4px; padding: 13px 16px; margin: 16px 0; font-size: 14.5px; background: var(--papel); }
+.box b.tag { display: block; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
+.box-campo { border-left: 4px solid var(--amarelo); }
+.box-campo b.tag { color: #9c7107; }
+.box-legal { border-left: 4px solid var(--verde); }
+.box-legal b.tag { color: var(--verde); }
+.box-erro { border: 1px solid var(--linha); border-left: 4px solid var(--vermelho); }
+.box-erro b.tag { color: var(--vermelho); }
+.box-licao { border-left: 4px solid var(--amarelo); background: var(--amarelo-claro); }
+.box-licao b.tag { color: #9c7107; }
+.box-atencao { border-left: 4px solid var(--verde-escuro); background: var(--verde-claro); }
+.box-atencao b.tag { color: var(--verde-escuro); }
+
+/* ---------- passos numerados ---------- */
+.steps { margin: 18px 0; display: grid; }
+.step { display: flex; gap: 14px; padding: 12px 6px; border-bottom: 1px solid var(--linha); }
+.step:first-child { border-top: 1px solid var(--linha); }
+.step .n { font-family: 'Anton', sans-serif; font-size: 24px; color: var(--verde); min-width: 30px; line-height: 1.1; }
+.step .n.amarelo { color: var(--amarelo); }
+.step .tit { font-weight: 700; font-size: 15px; }
+.step .txt { font-size: 14px; color: var(--tinta-suave); margin-top: 2px; }
+
+/* ---------- listas ✕ / ✓ ---------- */
+.xlist, .oklist { margin: 14px 0; display: grid; }
+.xlist .it, .oklist .it { display: flex; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--linha); font-size: 14px; align-items: baseline; }
+.xlist .mk { color: var(--vermelho); font-weight: 700; }
+.oklist .mk { color: var(--verde); font-weight: 700; }
+.xlist b, .oklist b { color: var(--tinta); }
+
+/* ---------- tabela ---------- */
+.tabl { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+.tabl th { background: var(--tinta); color: #fff; text-align: left; padding: 8px 12px; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+.tabl td { border-bottom: 1px solid var(--linha); padding: 9px 12px; vertical-align: top; }
+.tabl tr:nth-child(odd) td { background: var(--papel); }
+.tabl td:first-child { font-weight: 700; white-space: nowrap; }
+
+/* ---------- estudo de caso ---------- */
+.caso { border-left: 5px solid var(--tinta); padding: 4px 0 4px 18px; margin: 18px 0; font-style: italic; color: var(--tinta-suave); font-size: 15px; }
+
+/* ---------- checklist interativa ---------- */
+.icheck { margin: 16px 0; border: 1px solid var(--linha); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.icheck-head { padding: 10px 14px; background: var(--verde-escuro); color: #fff; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.icheck-head .prog { color: var(--amarelo); font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+.icheck label { display: flex; gap: 11px; padding: 10px 14px; border-bottom: 1px solid var(--linha); font-size: 14px; cursor: pointer; align-items: baseline; }
+.icheck label:last-child { border-bottom: none; }
+.icheck input { accent-color: var(--verde); width: 16px; height: 16px; flex-shrink: 0; transform: translateY(2px); }
+.icheck label.done { color: var(--cinza); text-decoration: line-through; }
+
+/* ---------- quiz ---------- */
+.quiz { margin: 20px 0; }
+.qcard { border: 1px solid var(--linha); border-radius: var(--radius); background: #fff; padding: 16px; margin-bottom: 14px; }
+.qcard .qn { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--verde); margin-bottom: 4px; }
+.qcard .qq { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+.qopt { display: block; width: 100%; text-align: left; background: var(--papel); border: 1.5px solid var(--linha); border-radius: 7px; padding: 9px 12px; font-size: 14px; margin-bottom: 7px; color: var(--tinta); }
+.qopt:hover { border-color: var(--verde); }
+.qopt.certa { background: var(--verde-claro); border-color: var(--verde); font-weight: 600; }
+.qopt.errada { background: var(--vermelho-claro); border-color: var(--vermelho); }
+.qexp { font-size: 13.5px; background: var(--amarelo-claro); border-left: 4px solid var(--amarelo); padding: 10px 12px; border-radius: 4px; margin-top: 6px; }
+.qscore { background: var(--verde-escuro); color: #fff; border-radius: var(--radius); padding: 16px; text-align: center; margin-top: 6px; }
+.qscore .n { font-family: 'Anton', sans-serif; font-size: 38px; color: var(--amarelo); }
+
+/* ---------- modelo copiável ---------- */
+.modelo { border: 1.5px dashed var(--verde); border-radius: var(--radius); background: #fff; margin: 16px 0; overflow: hidden; }
+.modelo-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 14px; background: var(--verde-claro); }
+.modelo-head .t { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--verde-escuro); }
+.modelo-head button { background: var(--verde); color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; }
+.modelo pre { margin: 0; padding: 14px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; white-space: pre-wrap; line-height: 1.55; color: var(--tinta-suave); }
+
+/* ---------- mapa mental ---------- */
+.mapa { margin: 18px 0; border: 1px solid var(--linha); border-radius: var(--radius); background: #fff; padding: 10px; }
+.mapa svg { width: 100%; height: auto; display: block; }
+
+/* ---------- FAQ ---------- */
+.faq { margin: 14px 0; }
+.faq .fq { font-weight: 700; font-size: 14.5px; margin-top: 12px; }
+.faq .fa { font-size: 14px; color: var(--tinta-suave); }
+
+/* ---------- ficha-resumo ---------- */
+.ficha { background: var(--verde-escuro); color: #e9efe9; border-radius: 10px; padding: 24px 22px; margin-top: 40px; }
+.ficha .eyebrow { color: var(--amarelo); }
+.ficha h3 { color: #fff; font-size: 26px; margin: 0 0 14px; }
+.ficha .it { display: flex; gap: 14px; padding: 10px 2px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 14px; align-items: baseline; }
+.ficha .it:last-child { border-bottom: none; }
+.ficha .n { font-family: 'Anton', sans-serif; color: var(--amarelo); font-size: 20px; min-width: 32px; }
+.ficha b { color: #fff; }
+
+/* ---------- navegação inferior ---------- */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; }
+.pager button { background: #fff; border: 1.5px solid var(--linha); border-radius: var(--radius); padding: 12px 16px; font-size: 14px; font-weight: 600; color: var(--tinta); max-width: 48%; }
+.pager button.next { background: var(--verde); border-color: var(--verde); color: #fff; margin-left: auto; }
+.pager button:hover { border-color: var(--verde); }
+
+/* ---------- capa ---------- */
+.capa { min-height: 100vh; background: var(--verde); color: #fff; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+.capa-in { max-width: 620px; text-align: center; border: 3px solid #fff; padding: 48px 30px; border-radius: 6px; }
+.capa .brand { font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #d7e8dd; }
+.capa h1 { font-size: clamp(34px, 6.5vw, 58px); margin: 14px 0 4px; color: #fff; }
+.capa h1 .hl { color: var(--amarelo); }
+.capa .sub { background: var(--creme); color: var(--tinta); display: inline-block; padding: 8px 16px; font-weight: 700; font-size: 15px; margin-top: 18px; }
+.capa .sub mark { background: var(--amarelo); padding: 0 4px; }
+.capa .autor { margin-top: 26px; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #d7e8dd; }
+.capa button { margin-top: 26px; background: var(--amarelo); color: var(--tinta); border: none; border-radius: 8px; padding: 14px 26px; font-size: 15px; font-weight: 700; }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 880px) {
+  .side { display: none; }
+  .mob-top { display: block; position: sticky; top: 0; z-index: 40; background: var(--verde-escuro); padding: 10px 14px; }
+  .mob-top select { width: 100%; background: #fff; border: none; border-radius: 8px; padding: 11px 12px; font-size: 15px; font-weight: 600; color: var(--tinta); }
+  .page { padding: 26px 16px 70px; }
+  .mod-hero .big-num { font-size: 64px; }
+  .tabl { display: block; overflow-x: auto; }
+  .pager button { max-width: none; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
